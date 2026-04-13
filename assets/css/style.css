@@ -1,0 +1,267 @@
+/* Improved form styling for registration */
+body {
+	font-family: 'Poppins', 'Roboto', sans-serif;
+	background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+}
+
+.container {
+	max-width: 980px;
+}
+
+.card {
+	border-radius: 12px;
+	box-shadow: 0 10px 30px rgba(2,6,23,0.08);
+}
+
+.form-section {
+	display: none;
+	transition: all 0.35s ease;
+}
+.form-section.active {
+	display: block;
+}
+
+.form-progress {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+}
+.progress-step {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-size: 0.9rem;
+	color: #6b7280;
+}
+.progress-circle {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: #e6eefc;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 600;
+	color: #1e3a8a;
+	margin-bottom: 6px;
+}
+.progress-step.active .progress-circle {
+	background: linear-gradient(135deg,#1e3a8a,#3b82f6);
+	color: #fff;
+	box-shadow: 0 6px 16px rgba(59,130,246,0.2);
+}
+
+.card-header.bg-primary {
+	background: linear-gradient(90deg,#1e3a8a,#3b82f6) !important;
+}
+
+label.form-label span.text-danger { font-weight: 700; }
+
+/* Summary styling */
+#formSummary p { margin-bottom: .6rem; }
+
+/* small responsive tweaks */
+@media (max-width: 576px) {
+	.progress-label { font-size: 0.75rem; }
+}
+
+/* nicer inputs */
+.form-control, .form-select {
+	border-radius: 8px;
+	border: 1px solid #e6eefc;
+	padding: .6rem .75rem;
+}
+
+.btn-primary.custom-override {
+	/* optional small overrides for Bootstrap primary if needed */
+}
+
+.alert-validation {
+	border-left: 4px solid #ef4444;
+}
+
+/* small signature placeholder */
+#signatureName { font-style: italic; }
+
+/* Admin dashboard tweaks */
+.card .display-6 { font-size: 1.8rem; }
+.table thead th { background: rgba(30,58,138,0.04); }
+.table tbody tr:hover { background: rgba(59,130,246,0.03); }
+.btn-outline-primary { border-color: rgba(30,58,138,0.15); }
+.badge-status { padding: .4rem .6rem; border-radius: .6rem; font-weight:600 }
+.text-truncate-200 { max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* UK-style registration enhancements */
+.registration-hero {
+	background: linear-gradient(90deg, rgba(30,58,138,0.06), rgba(59,130,246,0.03));
+	border-radius: 12px;
+	padding: 20px;
+	display: flex;
+	gap: 18px;
+	align-items: center;
+}
+.registration-hero .logo {
+	width:72px; height:72px; display:flex; align-items:center; justify-content:center;
+	background: white; border-radius:12px; box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+	color: #1e3a8a; font-size:1.6rem;
+}
+.registration-hero .intro { color: #0f172a; }
+.registration-hero .intro h2 { margin:0; font-size:1.25rem; letter-spacing: .2px; }
+.registration-hero .intro p { margin:0; color:#475569; font-size:0.95rem; }
+.registration-hero .meta { margin-left:auto; text-align:right; }
+.estimate { font-weight:600; color:#0f172a; }
+
+/* Step connector */
+.form-progress { position: relative; padding: 12px 0 18px; }
+.form-progress::after { content: ''; position: absolute; left: 48px; right: 48px; top: 26px; height: 3px; background: linear-gradient(90deg, #e6eefc 0%, rgba(59,130,246,0.12) 100%); z-index:0; border-radius:4px; }
+.progress-step { position: relative; z-index:1; }
+.progress-circle { box-shadow: none; border: 3px solid #e6eefc; }
+.progress-step.active .progress-circle { border-color: #1e3a8a; background: linear-gradient(135deg,#1e3a8a,#3b82f6); }
+
+/* Inputs focus (UK-blue) */
+.form-control:focus, .form-select:focus {
+	box-shadow: 0 6px 20px rgba(59,130,246,0.12) !important;
+	border-color: #3b82f6 !important;
+}
+
+/* Floating label helper for modern look */
+.form-floating .form-control, .form-floating .form-select { height: calc(3rem + .5rem); padding: 1rem .75rem; }
+
+/* Slightly larger CTA (use Bootstrap utilities if needed) */
+
+/* Animations */
+@keyframes fadeInUp {
+	from { opacity: 0; transform: translateY(18px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+@keyframes zoomIn {
+	from { opacity: 0; transform: scale(0.95); }
+	to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulseSoft {
+	0% { box-shadow: 0 0 0 0 rgba(59,130,246,0.08); }
+	70% { box-shadow: 0 0 0 10px rgba(59,130,246,0); }
+	100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
+}
+
+.animate { opacity: 0; }
+.animate.show { opacity: 1; }
+.fadeInUp { animation: fadeInUp var(--anim-medium) cubic-bezier(.2,.9,.3,1) both; }
+.zoomIn { animation: zoomIn var(--anim-short) cubic-bezier(.2,.9,.3,1) both; }
+.pulseSoft { animation: pulseSoft var(--anim-long) infinite; }
+
+/* stagger helpers */
+.delay-1 { animation-delay: 120ms; }
+.delay-2 { animation-delay: 240ms; }
+.delay-3 { animation-delay: 360ms; }
+.delay-4 { animation-delay: 480ms; }
+
+/* Login card center animation tweak */
+.login-hero { transform-origin: center; }
+
+/* Login logo */
+.login-logo { width:56px; height:56px; object-fit:contain; border-radius:8px; background:#fff; padding:6px; display:inline-block; }
+.login-logo.fallback { display:flex; align-items:center; justify-content:center; font-size:1.25rem; color:var(--primary-color); }
+
+/* ========== RESPONSIVE - Desktop, Tablet, Mobile ========== */
+
+/* Base: hindari overflow horizontal */
+html { overflow-x: hidden; }
+body { overflow-x: hidden; min-height: 100vh; }
+
+/* Container: padding aman di mobile */
+@media (max-width: 767px) {
+	.container, .container-fluid { padding-left: 0.75rem; padding-right: 0.75rem; }
+	.card-body { padding: 1rem !important; }
+	.card-header { padding: 0.75rem 1rem !important; font-size: 0.95rem; }
+}
+
+/* Header (club-header): tampilan mobile */
+@media (max-width: 767px) {
+	.club-header { padding: 1.25rem 0.75rem !important; margin-bottom: 1rem; }
+	.club-logo { font-size: 2rem; margin-bottom: 0.5rem; }
+	.club-logo-img { width: 64px !important; height: 64px !important; }
+	.club-name { font-size: 1.25rem !important; line-height: 1.3 !important; word-break: break-word; }
+	.club-motto { font-size: 0.8rem !important; margin-bottom: 0 !important; }
+	.admin-info .badge { font-size: 0.75rem; }
+}
+
+@media (max-width: 575px) {
+	.club-name { font-size: 1.1rem !important; }
+	.club-motto { font-size: 0.75rem !important; }
+}
+
+/* Registration hero: stack di mobile */
+@media (max-width: 767px) {
+	.registration-hero {
+		flex-direction: column;
+		text-align: center;
+		padding: 1rem;
+		gap: 0.75rem;
+	}
+	.registration-hero .meta { margin-left: 0; text-align: center; }
+	.registration-hero .intro h2 { font-size: 1.1rem; }
+	.registration-hero .intro p { font-size: 0.85rem; }
+}
+
+/* Form progress: scroll horizontal atau wrap di mobile */
+@media (max-width: 767px) {
+	.form-progress { flex-wrap: wrap; gap: 8px; justify-content: center; padding: 8px 0 12px; }
+	.form-progress::after { display: none; }
+	.progress-step { font-size: 0.8rem; }
+	.progress-circle { width: 32px; height: 32px; font-size: 0.85rem; }
+	.progress-label { font-size: 0.7rem !important; }
+}
+
+/* Tombol form: stack di mobile */
+@media (max-width: 575px) {
+	.d-flex.justify-content-between .btn,
+	.d-flex.justify-content-between .btn-group { width: 100%; }
+	.d-flex.justify-content-between { flex-direction: column; gap: 0.75rem; }
+	.d-flex.justify-content-between .btn-lg { font-size: 1rem; padding: 0.6rem 1rem; }
+}
+
+/* Tabel: scroll horizontal di mobile */
+.table-responsive { -webkit-overflow-scrolling: touch; }
+@media (max-width: 767px) {
+	.table-responsive { font-size: 0.85rem; margin-left: -0.75rem; margin-right: -0.75rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+	.table thead th { padding: 0.5rem 0.4rem; font-size: 0.8rem; }
+	.table tbody td { padding: 0.5rem 0.4rem; font-size: 0.85rem; }
+}
+
+/* Card stat (dashboard admin/user): full width di mobile */
+@media (max-width: 575px) {
+	.stat-number-modern { font-size: 1.75rem !important; }
+	.stat-icon { width: 48px; height: 48px; font-size: 1.2rem !important; }
+	.stat-card-modern .card-body { padding: 1rem !important; }
+}
+
+/* User dashboard: welcome row stack di mobile */
+@media (max-width: 767px) {
+	.user-dashboard-welcome { flex-direction: column !important; align-items: flex-start !important; gap: 0.75rem; }
+	.user-dashboard-welcome .btn { width: 100%; justify-content: center; }
+}
+
+/* Login card: padding mobile */
+@media (max-width: 575px) {
+	.card.shadow-lg .card-body { padding: 1.25rem !important; }
+	.card.shadow-lg .card-header { padding: 0.75rem 1rem !important; }
+	.input-group .form-control { font-size: 16px; } /* hindari zoom iOS */
+}
+
+/* Footer: stack & kecil di mobile */
+@media (max-width: 767px) {
+	footer.border-top .container { padding: 1rem 0.75rem; }
+	footer .mb-1, footer .mb-0 { font-size: 0.85rem; }
+	footer p.mb-0 { margin-bottom: 0.25rem !important; }
+}
+
+/* Alert: tidak melebar berlebihan */
+.alert { word-wrap: break-word; }
+
+/* Success login card (form-pendaftaran-a): lebar penuh di mobile */
+@media (max-width: 575px) {
+	.card.bg-light.d-inline-block { max-width: 100% !important; width: 100%; }
+}
+
+
